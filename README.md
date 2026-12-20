@@ -1,20 +1,16 @@
-<img src="docs/icon.png" width="128" alt="Contrail icon">
-
 # Contrail
 
-A glowing trail that follows your cursor on macOS. Free and open source.
+A macOS menu bar app that makes your cursor easy to follow in a recording or a live demo. Click and a ring appears. Drag and the trail changes color until you let go.
 
-Contrail draws a smooth, tapered neon trail behind the mouse pointer across every screen, which makes your cursor easy to follow in demos, lessons, and screen recordings. It lives in the menu bar, needs **no permissions**, and uses ~0% CPU when the cursor is still.
+**[Download for Mac](https://github.com/Kiril-P/contrail/releases/latest)** · [Install with Homebrew](#install) · [Build from source](#build-from-source)
 
-![Contrail trail](docs/trail.png)
+![A cyan trail follows a pointer in a figure eight. Clicks ripple out in cyan and pink, and a drag turns the trail amber.](docs/contrail.gif)
 
-![The nine color presets](docs/presets.png)
-
-![Neon, Comet, Ribbon, Dotted and Sparks styles](docs/styles.png)
+Press **⌃⌥T** to toggle the trail anywhere. Contrail works across displays and requires no permissions.
 
 ## Install
 
-**Homebrew:**
+macOS 13 Ventura or later, on Apple silicon or Intel.
 
 ```sh
 brew install --cask Kiril-P/tap/contrail
@@ -31,9 +27,16 @@ You only need to do this once. (On macOS 15 and later, Control-click → Open no
 
 **Updates:** Contrail checks for updates once a day ([Sparkle](https://sparkle-project.org)) and installs them when you choose. Updates are verified with Contrail's EdDSA signing key, so they install without another Gatekeeper prompt. You can turn checks off or check now in **Settings → General**.
 
-Requires macOS 13 Ventura or later, on Apple silicon or Intel.
+## Set up a demo
 
-## Use
+- **Recording a walkthrough?** Pick **Whisper** for a thin line and turn on **Clicks & drags** so viewers can tell exactly when you press and release.
+- **Presenting on a projector?** Try **Neon** in size **L**. Turn on **High contrast** for slides with a white background.
+- **Pointing out one detail?** Under **Settings → Activation**, pick a key for **Show trail only while holding**. The trail appears only while you hold your chosen modifier key.
+
+![An outlined purple trail stays visible on a white background in High contrast mode.](docs/high-contrast.png)
+
+<details>
+<summary>Compare the six Looks, five trail styles and nine color presets</summary>
 
 Click the Contrail icon in the menu bar and pick a **Look**: six hand-tuned trails, each shown live.
 
@@ -46,18 +49,17 @@ Click the Contrail icon in the menu bar and pick a **Look**: six hand-tuned trai
 | Dots | Violet breadcrumbs that linger |
 | Whisper | A thin, quiet line for recordings |
 
-Choose **S / M / L** to size any Look for your screen or projector, and flip the quick toggles:
+Choose **S**, **M** or **L** in the menu bar to size any Look.
 
-- **Clicks & drags**: press and a ring appears at the cursor. Hold and drag, and the ring rides along while the trail turns a second color (amber, or cyan for warm trails), so selections and window moves stand out. Let go and it ripples out. A quick click is a single ripple. Great for screen recordings.
-- **High contrast**: a solid, outlined trail that stays readable on white documents and web pages
+![Neon, Comet, Ribbon, Dotted and Sparks drawn along the same path.](docs/styles.png)
 
-![High contrast mode on a white background](docs/high-contrast.png)
-
-![A click ripple, a drag in amber, and the ring rippling out on release](docs/clicks-and-drags.png)
+![Nine color presets shown against a dark background.](docs/presets.png)
 
 **Settings…** (⌘,) has everything else: color, style (Neon, Comet, Ribbon, Dotted, Sparks), width, length, glow, taper, opacity, sparks, ripple size and colors, follow and hold. Changing any of them turns your trail into a **Custom** look, and **Reset** takes you back to the Look it started from.
 
-### Turning the trail on and off
+</details>
+
+## When the trail appears
 
 - **Shortcut:** ⌃⌥T turns the trail on or off from anywhere. Change it in **Settings → Activation**.
 - **Hold to show:** only draw while ⌥, ⌃, ⌘ or ⇧ is held, so the trail appears exactly when you want to point at something.
@@ -105,7 +107,8 @@ Contrail.app/Contents/MacOS/Contrail --snapshot out.png --preset sunset [--matte
 Contrail.app/Contents/MacOS/Contrail --snapshot-presets presets.png
 ```
 
-## Roadmap
+<details>
+<summary>Release history and roadmap</summary>
 
 - [x] **0.1**: menu-bar app and glowing trail on every screen
 - [x] **0.2**: customization (width, length, glow, taper, opacity, follow, hold), nine color presets, high-contrast mode for white backgrounds, live preview
@@ -113,6 +116,9 @@ Contrail.app/Contents/MacOS/Contrail --snapshot-presets presets.png
 - [x] **0.3**: click ripples, trail styles (Comet, Ribbon, Dotted, Sparks), toggle shortcut, hold-to-show, per-app rules
 - [x] **0.4**: Looks, drag highlighting, auto-updates, Homebrew cask
 - [x] **0.5**: clicks and drags as one gesture
+- [x] **0.6**: automatic hiding in games and lower idle memory use
+
+</details>
 
 ## Contributing
 
